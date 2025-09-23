@@ -1,7 +1,9 @@
-import React, { useMemo, useState } from 'react'
+import React, { useMemo, useState,useContext } from 'react'
+import { RouteContext } from './RouteProvider';
 
 // Bus Management Page
-const BusManagement = ({ buses, setBuses, routes }) => {
+const BusManagement = ({ buses, setBuses}) => { ///previously routes was here i removed it and use routes of userContext
+    const { routes} = useContext(RouteContext);
     const [error, setError] = useState("");
     const [selectedBus, setSelectedBus] = useState(null);
 

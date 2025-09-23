@@ -104,6 +104,8 @@ const DriverPanel = () => {
       clearInterval(intervalRef.current);
       intervalRef.current = null;
     }
+    // 🗑️ Clear stored location for this bus
+    localStorage.removeItem("busLocation");
     setIsTracking(false);
     console.log("🛑 Stopped tracking");
   };
