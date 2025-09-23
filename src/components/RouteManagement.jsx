@@ -18,7 +18,7 @@ const RouteManagement = () => {
   useEffect(() => {
     const fetchRoutes = async () => {
       try {
-        const res = await fetch("http://localhost:4000/api/routes", { headers: { Authorization: `Bearer ${localStorage.getItem('token') || ''}` } });
+        const res = await fetch("/api/routes", { headers: { Authorization: `Bearer ${localStorage.getItem('token') || ''}` } });
         const data = await res.json();
         console.log("Data from backEnd:",data)
         const formatted = data.map(r => ({
@@ -59,7 +59,7 @@ const RouteManagement = () => {
     };
 
     try {
-      const res = await fetch("http://localhost:4000/api/routes", {
+      const res = await fetch("/api/routes", {
         method: "POST",
         headers: { "Content-Type": "application/json", Authorization: `Bearer ${localStorage.getItem('token') || ''}` },
         body: JSON.stringify(newRoute)

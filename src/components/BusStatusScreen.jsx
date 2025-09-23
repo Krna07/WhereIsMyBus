@@ -128,7 +128,7 @@ const BusStatusScreen = ({ route, onBack }) => {
         if (!route?.busId) return;
         const interval = setInterval(async () => {
             try {
-                const res = await fetch(`http://localhost:4000/api/bus-location/${route.busId}`);
+                const res = await fetch(`/api/bus-location/${route.busId}`);
                 if (!res.ok) return;
                 const data = await res.json();
                 setLive(data);

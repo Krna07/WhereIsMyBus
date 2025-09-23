@@ -435,7 +435,7 @@ export default function UserSide() {
     // If user provided a 4-char bus id, try resolve to its route via live list
     if (busShortId) {
       try {
-        const res = await fetch("http://localhost:4000/api/live-buses");
+        const res = await fetch("/api/live-buses");
         const live = await res.json();
         const found = live.find(x => (x.busId || "").toUpperCase() === busShortId.toUpperCase());
         if (found) {
@@ -492,8 +492,8 @@ export default function UserSide() {
 
     try {
       const [liveRes, busesRes] = await Promise.all([
-        fetch("http://localhost:4000/api/live-buses"),
-        fetch("http://localhost:4000/api/buses"),
+        fetch("/api/live-buses"),
+        fetch("/api/buses"),
       ]);
       const live = liveRes.ok ? await liveRes.json() : [];
       const buses = busesRes.ok ? await busesRes.json() : [];

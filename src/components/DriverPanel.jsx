@@ -19,7 +19,7 @@ const DriverPanel = () => {
     if (id.length === 4) {
       (async () => {
         try {
-          const res = await fetch(`http://localhost:4000/api/bus-lookup/${id}`);
+          const res = await fetch(`/api/bus-lookup/${id}`);
           if (res.ok) {
             const data = await res.json();
             setRouteId(data.routeId);
@@ -48,7 +48,7 @@ const DriverPanel = () => {
         console.log(`Sending location: ${latitude}, ${longitude}`);
 
         try {
-          const res = await fetch("http://localhost:4000/api/update-location", {
+          const res = await fetch("/api/update-location", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
@@ -84,7 +84,7 @@ const DriverPanel = () => {
     }
 
     try {
-      await fetch("http://localhost:4000/api/register-bus", {
+      await fetch("/api/register-bus", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ busId: busId.trim().toUpperCase(), routeId, busNumber: busId.trim().toUpperCase() }),

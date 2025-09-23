@@ -120,7 +120,7 @@ export default function App() {
   useEffect(() => {
     const loadRoutes = async () => {
       try {
-        const res = await fetch('http://localhost:4000/api/routes', { headers: { Authorization: `Bearer ${localStorage.getItem('token') || ''}` }});
+        const res = await fetch('/api/routes', { headers: { Authorization: `Bearer ${localStorage.getItem('token') || ''}` }});
         if (!res.ok) return;
         const data = await res.json();
         setRoutes(data);

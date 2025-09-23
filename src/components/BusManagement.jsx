@@ -15,7 +15,7 @@ const BusManagement = ({ buses, setBuses}) => { ///previously routes was here i 
             return;
         }
         try {
-            const res = await fetch('http://localhost:4000/api/buses', {
+            const res = await fetch('/api/buses', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${localStorage.getItem('token') || ''}` },
                 body: JSON.stringify({
@@ -51,7 +51,7 @@ const BusManagement = ({ buses, setBuses}) => { ///previously routes was here i 
     const handleGenerateId = async (e) => {
         e.preventDefault();
         try {
-            const res = await fetch('http://localhost:4000/api/generate-bus-id');
+            const res = await fetch('/api/generate-bus-id');
             const data = await res.json();
             if (data?.id) {
                 const input = document.getElementById('shortId');
